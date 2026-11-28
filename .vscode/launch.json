@@ -1,0 +1,44 @@
+{
+  "configurations": [
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:Communal App}",
+      "name": "Debug CommunalCalculationsApp",
+      "target": "CommunalCalculationsApp",
+      "configuration": "debug",
+      "preLaunchTask": "swift: Build Debug CommunalCalculationsApp"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:Communal App}",
+      "name": "Release CommunalCalculationsApp",
+      "target": "CommunalCalculationsApp",
+      "configuration": "release",
+      "preLaunchTask": "swift: Build Release CommunalCalculationsApp"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:Communal App}",
+      "name": "Debug CommunalCoreChecks",
+      "target": "CommunalCoreChecks",
+      "configuration": "debug",
+      "preLaunchTask": "swift: Build Debug CommunalCoreChecks"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:Communal App}",
+      "name": "Release CommunalCoreChecks",
+      "target": "CommunalCoreChecks",
+      "configuration": "release",
+      "preLaunchTask": "swift: Build Release CommunalCoreChecks"
+    }
+  ]
+}
