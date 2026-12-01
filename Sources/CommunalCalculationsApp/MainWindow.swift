@@ -173,7 +173,7 @@ private struct RecordsScreen: View {
             HStack(spacing: 0) {
                 Table(model.filteredRecords, selection: $model.selectedRecordIDs) {
                     TableColumn("Период") { row in
-                        Text("\(RussianMonth.names[safe: row.month - 1] ?? "") \(row.year)")
+                        Text(verbatim: "\(RussianMonth.names[safe: row.month - 1] ?? "") \(String(row.year))")
                     }.width(min: 128)
                     TableColumn("Показания") { row in
                         Text(recordBase(row)).monospacedDigit()
@@ -260,7 +260,7 @@ private struct RecordInspector: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Карточка записи").font(.headline)
             if let record = model.selected {
-                Text("\(record.utility.title) · \(RussianMonth.names[safe: record.month - 1] ?? "") \(record.year)")
+                Text(verbatim: "\(record.utility.title) · \(RussianMonth.names[safe: record.month - 1] ?? "") \(String(record.year))")
                     .font(.subheadline).foregroundStyle(.secondary)
                 if record.utility == .rent || record.utility == .trash {
                     numberField("Начисление, ₽", value: record.fixedAmount, keyPath: \.fixedAmount, record: record)
@@ -385,9 +385,9 @@ private struct TariffsScreen: View {
             }.pickerStyle(.segmented).padding(.horizontal, 24)
 
             Table(tariffs, selection: $state.selectedIDs) {
-                TableColumn("Действует с") { Text("\(monthTitle($0.startMonth)) \($0.startYear)") }
+                TableColumn("Действует с") { Text(verbatim: "\(monthTitle($0.startMonth)) \(String($0.startYear))") }
                 TableColumn("Действует по") { t in
-                    Text(t.endYear.map { "\(monthTitle(t.endMonth ?? 12)) \($0)" } ?? "по настоящее время")
+                    Text(verbatim: t.endYear.map { "\(monthTitle(t.endMonth ?? 12)) \(String($0))" } ?? "по настоящее время")
                 }
                 TableColumn("Поставщик") { Text($0.provider.isEmpty ? "—" : $0.provider) }
                 TableColumn("Ставка / диапазоны") { t in
@@ -572,9 +572,9 @@ private struct AccountsScreen: View {
                 TableColumn("Услуга") { Text($0.utility.title) }
                 TableColumn("Поставщик") { Text($0.provider) }
                 TableColumn("Лицевой счёт") { Text($0.accountNumber).monospacedDigit() }
-                TableColumn("Начало") { Text("\(monthTitle($0.startMonth)) \($0.startYear)") }
+                TableColumn("Начало") { Text(verbatim: "\(monthTitle($0.startMonth)) \(String($0.startYear))") }
                 TableColumn("Окончание") { item in
-                    Text(item.endYear.map { "\(monthTitle(item.endMonth ?? 12)) \($0)" } ?? "Действует")
+                    Text(verbatim: item.endYear.map { "\(monthTitle(item.endMonth ?? 12)) \(String($0))" } ?? "Действует")
                 }
             }.padding(.horizontal, 24)
             Text("Периоды сохраняются локально. При импорте сведения из строк книги остаются привязаны к записи.")
@@ -733,7 +733,9 @@ private struct SummaryScreen: View {
             }.padding(.horizontal, 24).padding(.bottom, 12)
 
             Table(summaries) {
-                TableColumn("Период") { Text("\(RussianMonth.names[safe: $0.month - 1] ?? "") \($0.year)") }
+                TableColumn("Период") { row in
+                    Text(verbatim: "\(RussianMonth.names[safe: row.month - 1] ?? "") \(String(row.year))")
+                }
                 TableColumn("Свет · кВт·ч / ₽") {
                     Text("\(format($0.consumption[.electricity] ?? 0)) / \(money($0.amount[.electricity]))")
                 }
