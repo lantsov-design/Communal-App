@@ -6,7 +6,11 @@
 	<dict>
 		<key>Resources/AppIcon.icns</key>
 		<data>
-		fvG9QtYp6h41X5Ml6cyH0Zmv+0g=
+		KZa9PTyksfmAimYPmV68EDAHkyE=
+		</data>
+		<key>Resources/AppIcon.svg</key>
+		<data>
+		eQmgh1S/nMN9Xra6jzQFBELbCVY=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -15,7 +19,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			QVjoNxqS7GFUzo+L72a+/7QKSmXTPQPnnZoFtYZr0IM=
+			K8MLSm5S14Gx0LY8/pNcE7U49GEOR5Ex5xEa4hB9HDM=
+			</data>
+		</dict>
+		<key>Resources/AppIcon.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WwC7HjMbV+SAFJnJGcCNoJ7KJpT/dNsZG+OPMpObZqo=
 			</data>
 		</dict>
 	</dict>

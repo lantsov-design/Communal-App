@@ -7,7 +7,7 @@ executable=".build/XcodeUniversal/Build/Products/Release/CommunalCalculationsApp
 iconset=".build/AppIcon.iconset"
 
 mkdir -p "$iconset"
-swift scripts/make-app-icon.swift .build/AppIcon-1024.png
+swift scripts/make-app-icon.swift Resources/AppIcon.svg .build/AppIcon-1024.png
 sips -z 16 16 .build/AppIcon-1024.png --out "$iconset/icon_16x16.png" >/dev/null
 sips -z 32 32 .build/AppIcon-1024.png --out "$iconset/icon_16x16@2x.png" >/dev/null
 sips -z 32 32 .build/AppIcon-1024.png --out "$iconset/icon_32x32.png" >/dev/null
@@ -33,6 +33,7 @@ mkdir -p "$app_dir/Contents/MacOS" "$app_dir/Contents/Resources"
 cp "$executable" "$app_dir/Contents/MacOS/CommunalCalculationsApp"
 cp Resources/Info.plist "$app_dir/Contents/Info.plist"
 cp Resources/AppIcon.icns "$app_dir/Contents/Resources/AppIcon.icns"
+cp Resources/AppIcon.svg "$app_dir/Contents/Resources/AppIcon.svg"
 printf 'APPL????' > "$app_dir/Contents/PkgInfo"
 /usr/bin/codesign --force --deep --sign - "$app_dir"
 /usr/bin/codesign --verify --deep --strict "$app_dir"
